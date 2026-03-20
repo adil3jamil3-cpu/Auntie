@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak Auntie</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #004d4d; /* Deep Teal */
+            --secondary: #C0C0C0; /* Silver */
+            --accent: #f8f9fa; /* Soft Grey */
+            --text-gold: #D4AF37;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Noto+Nastaliq+Urdu', serif;
+            background-color: var(--primary);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Animated Background Stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #006666 0%, #004d4d 100%);
+            z-index: -1;
+        }
+
+        .layer {
+            position: absolute;
+            width: 90%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(192, 192, 192, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: all 0.8s ease-in-out;
+            opacity: 0;
+            transform: translateY(50px);
+            pointer-events: none;
+        }
+
+        .active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        h1 { color: var(--text-gold); font-size: 1.8rem; margin-bottom: 20px; line-height: 2.5; }
+        p { color: white; font-size: 1.2rem; line-height: 2.2; margin-bottom: 30px; }
+
+        button {
+            background: linear-gradient(45deg, var(--secondary), #ffffff);
+            color: var(--primary);
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: white;
+        }
+
+        /* Jasmine Petal Animation for Final Layer */
+        .petal {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.7;
+            z-index: 10;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .moon-icon { font-size: 3rem; color: var(--secondary); margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <div id="layer1" class="layer active">
+        <div class="moon-icon">🌙</div>
+        <h1>پیاری آنٹی کے لیے<br>عید کا ایک خصوصی تحفہ</h1>
+        <button onclick="nextLayer(1, 2)">عزت اور دعاؤں کے ساتھ کھولیں</button>
+    </div>
+
+    <div id="layer2" class="layer">
+        <h1>محترم آنٹی</h1>
+        <p>آنٹی، آپ میرے لیے ماں جیسی ہیں۔ اس مبارک موقع پر اللہ سے دعا ہے کہ وہ آپ کو ہمیشہ خوش اور سلامت رکھے۔ آمین۔</p>
+        <button onclick="nextLayer(2, 3)">ایک اور دعا...</button>
+    </div>
+
+    <div id="layer3" class="layer">
+        <h1 style="font-size: 2.2rem;">عید الفطر مبارک! 🌹</h1>
+        <p>امید ہے کہ یہ عید آپ کے گھر میں خوشیاں اور برکت لائے۔ بہت ساری دعائیں اور عزت۔</p>
+        <div style="color: var(--text-gold); font-size: 0.9rem; margin-top: 10px;">عید مبارک، پیاری آنٹی</div>
+    </div>
+
+    <script>
+        function nextLayer(current, next) {
+            document.getElementById('layer' + current).classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('layer' + next).classList.add('active');
+                if(next === 3) {
+                    createPetals();
+                }
+            }, 600);
+        }
+
+        function createPetals() {
+            for (let i = 0; i < 20; i++) {
+                let petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.width = Math.random() * 15 + 5 + 'px';
+                petal.style.height = petal.style.width;
+                petal.style.animationDuration = Math.random() * 3 + 2 + 's';
+                petal.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(petal);
+            }
+        }
+    </script>
+</body>
+</html>
